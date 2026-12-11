@@ -10,10 +10,12 @@ lerna-debug.log*
 node_modules
 dist
 coverage
-*.log
 *.local
 dist-ssr
-*.local
+
+# Environment and generated files
+.env*
+Thumbs.db
 
 # Editor directories and files
 .vscode/*

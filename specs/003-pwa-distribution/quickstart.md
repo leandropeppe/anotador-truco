@@ -7,6 +7,8 @@
 - Un navegador de escritorio con DevTools para simular offline.
 - Para la validación de instalación: Safari en iPhone y un navegador compatible de Android.
 
+La versión pública inicial es `1.0.0`. Los datos de la partida permanecen en LocalStorage; el Service Worker solo administra recursos y cachés versionadas.
+
 ## Validación automática
 
 Desde la raíz del repositorio:

@@ -33,3 +33,4 @@
 
 - La especificación está lista para `$speckit-plan`.
 - El flujo de despliegue se define como explícito/manual para cumplir simultáneamente la preparación desde `main` y la prohibición de publicación automática.
+- Evidencia final: pruebas, ESLint y compilación ejecutados correctamente; las validaciones restantes requieren Safari/Android físicos o GitHub Pages y quedan manuales.
