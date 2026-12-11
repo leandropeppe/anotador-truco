@@ -2,6 +2,13 @@ import { describe, expect, it } from 'vitest'
 import { loadState, saveState } from '../../persistence/storage.js'
 
 describe('recuperación', () => {
+  it('recupera el marcador que determina la bandeja de fósforos disponible', () => {
+    const storage = { data: {}, getItem(key) { return this.data[key] ?? null }, setItem(key, value) { this.data[key] = value } }
+    const state = { match: { id: 'match-2', objective: 15, scores: { nosotros: 2, ellos: 1 }, status: 'activa', winner: null, startedAt: '2026-01-01T00:00:00.000Z', updatedAt: '2026-01-01T00:00:02.000Z', undoTurns: [], pendingTurn: null }, previousResults: [] }
+    expect(saveState(state, storage).ok).toBe(true)
+    expect(loadState(storage).match.scores).toEqual({ nosotros: 2, ellos: 1 })
+  })
+
   it('conserva el turno pendiente sin snapshots ni historial anidado', () => {
     const storage = { data: {}, getItem(key) { return this.data[key] ?? null }, setItem(key, value) { this.data[key] = value } }
     const state = {

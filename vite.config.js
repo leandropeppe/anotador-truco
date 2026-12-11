@@ -8,7 +8,5 @@ export default defineConfig({
     setupFiles: './src/test/setup.js',
     globals: true,
   },
-  devtools: {
-    apply: 'serve',
-  },
+  devtools: false,
 })

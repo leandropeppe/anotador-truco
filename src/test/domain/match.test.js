@@ -4,6 +4,14 @@ import { applyMove, canUndo, createMatch, undoMatch } from '../../domain/match.j
 const at = (seconds) => () => `2026-01-01T00:00:${String(seconds).padStart(2, '0')}.000Z`
 
 describe('turnos de anotación', () => {
+  it('trata un punto de arrastre como una suma normal del turno', () => {
+    let match = createMatch(15, at(0))
+    match = applyMove(match, 'ellos', 'suma', 1, at(0)).match
+    match = applyMove(match, 'nosotros', 'suma', 1, at(4)).match
+    expect(match.scores).toEqual({ nosotros: 1, ellos: 1 })
+    expect(match.pendingTurn).toMatchObject({ before: { nosotros: 0, ellos: 0 }, after: { nosotros: 1, ellos: 1 } })
+  })
+
   it('agrupa sumas y restas de ambos equipos dentro de cinco segundos', () => {
     let match = createMatch(30, at(0))
     match = applyMove(match, 'nosotros', 'suma', 1, at(0)).match

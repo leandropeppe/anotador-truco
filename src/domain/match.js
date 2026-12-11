@@ -1,4 +1,5 @@
 import { OBJECTIVES, TEAMS, validateScoreOperation, winnerFor } from './scoring.js'
+import { createUniqueId } from './id.js'
 
 export const TURN_WINDOW_MS = 5000
 export const MAX_TURNS = 5
@@ -29,7 +30,7 @@ export function createMatch(objective, clock = nowIso) {
   if (!OBJECTIVES.includes(objective)) throw new Error('El objetivo debe ser 15 o 30.')
   const timestamp = clock()
   return {
-    id: crypto.randomUUID(), objective, scores: { nosotros: 0, ellos: 0 }, status: 'activa', winner: null,
+    id: createUniqueId(), objective, scores: { nosotros: 0, ellos: 0 }, status: 'activa', winner: null,
     startedAt: timestamp, updatedAt: timestamp, undoTurns: [], pendingTurn: null,
   }
 }

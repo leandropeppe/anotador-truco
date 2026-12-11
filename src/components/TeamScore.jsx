@@ -21,8 +21,10 @@ function Matchsticks({ score, label, objective }) {
   </div>
 }
 
-export default function TeamScore({ team, score, objective, onScore, finished }) {
+export default function TeamScore({ team, score, objective, onScore, finished, dragActive }) {
   const projection = projectScore(score, objective)
   const stage = objective === 30 && projection.buenas > 0 ? 'Buenas' : 'Malas'
-  return <article className={`team-card team-${team}`} aria-labelledby={`${team}-title`}><div className="team-heading"><h2 id={`${team}-title`}>{team === 'nosotros' ? 'Nosotros' : 'Ellos'}</h2><span className="stage-label">{stage}</span></div><p className="score-number" aria-label={`${team}: ${projection.total} puntos`}>{projection.total}</p><div className="score-breakdown">{objective === 30 && <><span>Malas: {projection.malas}</span><span>Buenas: {projection.buenas}</span></>}<span className="total-label">Total: {projection.total}</span></div><Matchsticks score={score} objective={objective} label={team} /><ScoreActions team={team} onScore={onScore} disabledAdd={finished} /></article>
+  const stageClass = stage === 'Buenas' ? 'stage-label stage-label-buenas' : 'stage-label stage-label-malas'
+  const stageCardClass = stage === 'Buenas' ? 'team-stage-buenas' : 'team-stage-malas'
+  return <article data-drop-team={team} className={`team-card team-${team} ${stageCardClass}${dragActive ? ' is-drop-target' : ''}`} aria-labelledby={`${team}-title`}><div className="team-heading"><h2 id={`${team}-title`}>{team === 'nosotros' ? 'Nosotros' : 'Ellos'}</h2><span className={stageClass}>{stage}</span></div>{dragActive && <p className="drop-hint" role="status">Soltar para sumar 1</p>}<p className="score-number" aria-label={`${team}: ${projection.total} puntos`}>{projection.total}</p><div className="score-breakdown">{objective === 30 && <><span className="stage-malas">Malas: {projection.malas}</span><span className="stage-buenas">Buenas: {projection.buenas}</span></>}<span className="total-label">Total: {projection.total}</span></div><Matchsticks score={score} objective={objective} label={team} /><ScoreActions team={team} onScore={onScore} disabledAdd={finished} /></article>
 }
