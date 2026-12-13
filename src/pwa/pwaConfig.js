@@ -1,4 +1,4 @@
-export const APP_VERSION = '1.0.0'
+export const APP_VERSION = '1.0.1'
 export const PUBLIC_BASE = '/anotador-truco/'
 export const CACHE_NAME = `anotador-truco-${APP_VERSION}`
 
