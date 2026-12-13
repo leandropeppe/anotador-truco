@@ -41,17 +41,17 @@ También se puede utilizar directamente desde el navegador, sin necesidad de ins
 
 ## Tecnologías
 
-| Tecnología                | Uso                                          |
-| ------------------------- | -------------------------------------------- |
-| JavaScript y React         | Lógica de aplicación e interfaz              |
-| Vite                      | Desarrollo y compilación                     |
-| CSS y SVG                 | Diseño responsive y representación de puntos |
-| Web App Manifest          | Instalación como PWA                         |
-| Service Worker            | Caché de recursos y funcionamiento offline   |
-| LocalStorage              | Persistencia local del estado y los resultados |
-| Vitest y Testing Library  | Pruebas automatizadas                        |
-| ESLint y Prettier         | Análisis, formato y consistencia del código  |
-| GitHub Actions y Pages    | Validación automática y despliegue           |
+| Tecnología               | Uso                                            |
+| ------------------------ | ---------------------------------------------- |
+| JavaScript y React       | Lógica de aplicación e interfaz                |
+| Vite                     | Desarrollo y compilación                       |
+| CSS y SVG                | Diseño responsive y representación de puntos   |
+| Web App Manifest         | Instalación como PWA                           |
+| Service Worker           | Caché de recursos y funcionamiento offline     |
+| LocalStorage             | Persistencia local del estado y los resultados |
+| Vitest y Testing Library | Pruebas automatizadas                          |
+| ESLint y Prettier        | Análisis, formato y consistencia del código    |
+| GitHub Actions y Pages   | Validación automática y despliegue             |
 
 ## Desarrollo local
 
@@ -68,15 +68,15 @@ Abrí la URL que indique Vite en la terminal.
 
 ### Comandos útiles
 
-| Comando                  | Descripción                       |
-| ------------------------ | --------------------------------- |
-| `npm run dev`            | Iniciar el servidor de desarrollo |
-| `npm test -- --run`      | Ejecutar todas las pruebas        |
-| `npm run lint`           | Analizar el código con ESLint     |
-| `npm run format`         | Aplicar el formato con Prettier   |
-| `npm run format:check`   | Verificar el formato              |
-| `npm run build`          | Generar la versión de producción  |
-| `npm run preview`        | Probar la compilación localmente  |
+| Comando                | Descripción                       |
+| ---------------------- | --------------------------------- |
+| `npm run dev`          | Iniciar el servidor de desarrollo |
+| `npm test -- --run`    | Ejecutar todas las pruebas        |
+| `npm run lint`         | Analizar el código con ESLint     |
+| `npm run format`       | Aplicar el formato con Prettier   |
+| `npm run format:check` | Verificar el formato              |
+| `npm run build`        | Generar la versión de producción  |
+| `npm run preview`      | Probar la compilación localmente  |
 
 ## Arquitectura
 
