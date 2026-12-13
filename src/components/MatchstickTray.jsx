@@ -30,36 +30,51 @@ export default function MatchstickTray({ match, onScore, onDragTeamChange = () =
   }
 
   const handlePointerDown = (event, index) => {
-    if (finished) return
+    if (finished || dragRef.current) return
     event.preventDefault()
     try {
       event.currentTarget.setPointerCapture?.(event.pointerId)
     } catch {
       // La captura real está disponible en navegadores táctiles y de escritorio.
     }
-    dragRef.current = { index, pointerId: event.pointerId, startX: event.clientX, startY: event.clientY }
+    dragRef.current = { element: event.currentTarget, index, pointerId: event.pointerId, startX: event.clientX, startY: event.clientY }
     setDragging({ index, pointerId: event.pointerId, x: 0, y: 0, team: null })
     onDragTeamChange(null)
   }
 
   const handlePointerMove = (event) => {
-    if (!dragRef.current || dragRef.current.pointerId !== event.pointerId) return
+    const activeDrag = dragRef.current
+    if (!activeDrag || activeDrag.pointerId !== event.pointerId) return
     event.preventDefault()
     const team = teamAtPoint(event.clientX, event.clientY)
-    setDragging((current) => current ? { ...current, x: event.clientX - dragRef.current.startX, y: event.clientY - dragRef.current.startY, team } : current)
-    if (team !== dragging?.team) onDragTeamChange(team)
+    const nextDragging = { index: activeDrag.index, pointerId: activeDrag.pointerId, x: event.clientX - activeDrag.startX, y: event.clientY - activeDrag.startY, team }
+    const previousTeam = activeDrag.team
+    activeDrag.team = team
+    setDragging((current) => current ? nextDragging : current)
+    if (team !== previousTeam) onDragTeamChange(team)
   }
 
   const handlePointerUp = (event) => {
-    if (!dragRef.current || dragRef.current.pointerId !== event.pointerId) return
-    const team = teamAtPoint(event.clientX, event.clientY)
-    if (team && !finished) onScore(team, 'suma', 1)
-    clearDrag(event.currentTarget, event.pointerId)
+    const activeDrag = dragRef.current
+    if (!activeDrag || activeDrag.pointerId !== event.pointerId) return
+    try {
+      const team = teamAtPoint(event.clientX, event.clientY)
+      if (team && !finished) onScore(team, 'suma', 1)
+    } finally {
+      clearDrag(activeDrag.element, activeDrag.pointerId)
+    }
   }
 
   const handlePointerCancel = (event) => {
-    if (!dragRef.current || dragRef.current.pointerId !== event.pointerId) return
-    clearDrag(event.currentTarget, event.pointerId)
+    const activeDrag = dragRef.current
+    if (!activeDrag || activeDrag.pointerId !== event.pointerId) return
+    clearDrag(activeDrag.element, activeDrag.pointerId)
+  }
+
+  const handleLostPointerCapture = (event) => {
+    const activeDrag = dragRef.current
+    if (!activeDrag || activeDrag.pointerId !== event.pointerId) return
+    clearDrag(activeDrag.element, activeDrag.pointerId)
   }
 
   return <section className={`matchstick-tray${dragging ? ' is-dragging' : ''}`} aria-label="Bandeja de fósforos">
@@ -77,6 +92,7 @@ export default function MatchstickTray({ match, onScore, onDragTeamChange = () =
           onPointerMove={handlePointerMove}
           onPointerUp={handlePointerUp}
           onPointerCancel={handlePointerCancel}
+          onLostPointerCapture={handleLostPointerCapture}
         ><svg className="tray-stick-graphic" viewBox="0 0 32 96" aria-hidden="true"><rect className="tray-stick-body" x="11" y="14" width="10" height="70" rx="2" /><circle className="tray-stick-head" cx="16" cy="9" r="8" /></svg></button>)}
       </div>}
   </section>
