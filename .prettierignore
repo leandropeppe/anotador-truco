@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+.agents/
+.specify/
+specs/
+*.png
+*.ico
+package-lock.json

@@ -6,7 +6,7 @@ import { registerServiceWorker } from './pwa/registerServiceWorker.js'
 createRoot(document.getElementById('app')).render(
     <StrictMode>
         <App />
-    </StrictMode>
+    </StrictMode>,
 )
 
 registerServiceWorker()
