@@ -1,4 +1,4 @@
-const VERSION = '1.0.1'
+const VERSION = '1.0.2'
 const CACHE_PREFIX = 'anotador-truco-'
 const CACHE_NAME = `${CACHE_PREFIX}${VERSION}`
 const BASE = '/anotador-truco/'
