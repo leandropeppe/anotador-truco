@@ -8,9 +8,15 @@ export function registerServiceWorker({
     return navigatorObject.serviceWorker
         .register(publicPath('sw.js'), { scope: publicPath('') })
         .then((registration) => {
-            registration.update?.()
             const windowObject = globalThis.window
-            windowObject?.addEventListener('focus', () => registration.update?.(), { once: true })
+            let reloading = false
+            navigatorObject.serviceWorker.addEventListener?.('controllerchange', () => {
+                if (reloading) return
+                reloading = true
+                windowObject?.location?.reload?.()
+            })
+            windowObject?.addEventListener('focus', () => registration.update?.())
+            registration.update?.()
             return registration
         })
         .catch(() => null)

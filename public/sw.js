@@ -2,21 +2,24 @@ const VERSION = '1.0.1'
 const CACHE_PREFIX = 'anotador-truco-'
 const CACHE_NAME = `${CACHE_PREFIX}${VERSION}`
 const BASE = '/anotador-truco/'
-const CORE_ASSETS = [
-    BASE,
-    `${BASE}manifest.webmanifest`,
-    `${BASE}icon-192.png`,
-    `${BASE}icon-512.png`,
-    `${BASE}apple-touch-icon.png`,
-]
+// Replaced during `vite build` with the complete, hashed asset list.
+const CORE_ASSETS = ['__PRECACHE_MANIFEST__']
+
+async function precache() {
+    const cache = await caches.open(CACHE_NAME)
+
+    try {
+        await cache.addAll(CORE_ASSETS)
+    } catch (error) {
+        // An incomplete cache must never become active. Keep the previous
+        // version available and remove only this failed candidate.
+        await caches.delete(CACHE_NAME)
+        throw error
+    }
+}
 
 self.addEventListener('install', (event) => {
-    event.waitUntil(
-        caches
-            .open(CACHE_NAME)
-            .then((cache) => cache.addAll(CORE_ASSETS))
-            .then(() => self.skipWaiting()),
-    )
+    event.waitUntil(precache().then(() => self.skipWaiting()))
 })
 
 self.addEventListener('activate', (event) => {
@@ -41,18 +44,41 @@ self.addEventListener('message', (event) => {
 function cacheResponse(request, response) {
     if (response.ok && new URL(request.url).origin === self.location.origin) {
         const copy = response.clone()
-        caches.open(CACHE_NAME).then((cache) => cache.put(request, copy))
+        // The response can be returned immediately, but the cache write must
+        // remain part of the fetch lifecycle so it is not abandoned.
+        return caches
+            .open(CACHE_NAME)
+            .then((cache) => cache.put(request, copy))
+            .catch(() => undefined)
+            .then(() => response)
     }
     return response
+}
+
+function isPrecachedResource(request) {
+    const requestUrl = new URL(request.url)
+    return (
+        requestUrl.origin === self.location.origin &&
+        CORE_ASSETS.some((asset) => new URL(asset, self.location.origin).href === requestUrl.href)
+    )
+}
+
+function matchCached(request) {
+    const options = isPrecachedResource(request) ? { ignoreVary: true } : undefined
+    return caches.match(request, options)
 }
 
 function fetchResource(event) {
     return fetch(event.request)
         .then((response) => cacheResponse(event.request, response))
-        .catch(() => (event.request.mode === 'navigate' ? caches.match(BASE) : Response.error()))
+        .catch(() =>
+            event.request.mode === 'navigate'
+                ? caches.match(BASE, { ignoreVary: true })
+                : Response.error(),
+        )
 }
 
 self.addEventListener('fetch', (event) => {
     if (event.request.method !== 'GET') return
-    event.respondWith(caches.match(event.request).then((cached) => cached || fetchResource(event)))
+    event.respondWith(matchCached(event.request).then((cached) => cached || fetchResource(event)))
 })

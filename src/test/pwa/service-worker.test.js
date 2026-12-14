@@ -19,7 +19,7 @@ describe('contrato del Service Worker', () => {
 
     it('resuelve navegación offline y conserva recursos de la versión activa', () => {
         expect(worker).toContain("event.request.mode === 'navigate'")
-        expect(worker).toContain('caches.match(BASE)')
+        expect(worker).toContain('caches.match(BASE, { ignoreVary: true })')
         expect(worker).toContain('response.clone()')
     })
 })
