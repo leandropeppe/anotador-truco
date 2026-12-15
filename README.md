@@ -1,8 +1,8 @@
-# 🃏 Anotador de Truco
+# 🃏 Mato y Voy
 
 Anotador digital para partidas de truco argentino. Una alternativa sencilla, gratuita y sin publicidad, diseñada para usar desde el celular.
 
-**[▶ Abrir el Anotador de Truco](https://leandropeppe.github.io/anotador-truco/)**
+**[▶ Abrir Mato y Voy](https://leandrope.github.io/anotador-truco/)**
 
 **Versión:** [v1.0.2](https://github.com/leandropeppe/anotador-truco/tree/v1.0.2) · **Plataforma:** PWA (iOS, Android y web)
 

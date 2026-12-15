@@ -1,6 +1,6 @@
 {
-    "name": "Anotador Truco",
-    "short_name": "Anotador Truco",
+    "name": "Mato y Voy",
+    "short_name": "Mato y Voy",
     "start_url": "/anotador-truco/",
     "scope": "/anotador-truco/",
     "display": "standalone",

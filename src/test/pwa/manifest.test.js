@@ -5,7 +5,8 @@ const manifest = JSON.parse(readFileSync('public/manifest.webmanifest', 'utf8'))
 
 describe('contrato del manifest PWA', () => {
     it('declara identidad instalable y alcance público', () => {
-        expect(manifest.name).toBe('Anotador Truco')
+        expect(manifest.name).toBe('Mato y Voy')
+        expect(manifest.short_name).toBe('Mato y Voy')
         expect(manifest.display).toBe('standalone')
         expect(manifest.scope).toBe('/anotador-truco/')
         expect(manifest.start_url).toBe('/anotador-truco/')
@@ -22,6 +23,7 @@ describe('contrato del manifest PWA', () => {
         expect(html).toContain('rel="manifest"')
         expect(html).toContain('apple-touch-icon.png')
         expect(html).toContain('viewport-fit=cover')
-        expect(html).toContain('<title>Anotador Truco</title>')
+        expect(html).toContain('<title>Mato y Voy</title>')
+        expect(html).toContain('apple-mobile-web-app-title" content="Mato y Voy"')
     })
 })

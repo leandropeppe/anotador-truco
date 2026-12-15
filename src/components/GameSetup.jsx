@@ -1,7 +1,7 @@
 export default function GameSetup({ onStart }) {
     return (
         <section className="setup-card" aria-labelledby="setup-title">
-            <h1 id="setup-title">Anotador de truco</h1>
+            <h1 id="setup-title">Mato y Voy</h1>
             <p>Elegí el objetivo para comenzar la partida.</p>
             <form
                 onSubmit={(event) => {
