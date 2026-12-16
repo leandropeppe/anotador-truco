@@ -7,7 +7,14 @@ describe('contrato de interfaz', () => {
         localStorage.clear()
         render(<App />)
         expect(screen.getByRole('heading', { name: 'Mato y Voy' })).toBeInTheDocument()
+        expect(screen.getByText('Vos jugá, nosotros llevamos la cuenta')).toBeInTheDocument()
+        expect(screen.getByRole('img').getAttribute('src')).toContain('icon-192.png')
         expect(screen.getByRole('button', { name: 'Comenzar partida' })).toBeInTheDocument()
+        expect(screen.queryByRole('button', { name: 'Cancelar' })).not.toBeInTheDocument()
+        expect(
+            screen.queryByRole('button', { name: 'Cerrar nueva partida' }),
+        ).not.toBeInTheDocument()
+        expect(screen.queryByRole('alert')).not.toBeInTheDocument()
     })
 
     it('permite cambiar la modalidad y cancelar sin alterar la partida', () => {

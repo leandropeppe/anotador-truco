@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react'
-
-const OBJECTIVES = [15, 30]
+import ObjectiveSelector from './ObjectiveSelector.jsx'
 
 export default function NewMatchModal({
     selectedObjective,
@@ -74,32 +73,11 @@ export default function NewMatchModal({
                         La partida actual tiene puntos y se abandonará.
                     </p>
                 )}
-                <div
-                    className="objective-options"
-                    role="radiogroup"
-                    aria-label="Objetivo de la partida"
-                >
-                    {OBJECTIVES.map((objective) => (
-                        <label
-                            key={objective}
-                            className={`objective-card${selectedObjective === objective ? ' is-selected' : ''}`}
-                        >
-                            <input
-                                className="objective-input"
-                                type="radio"
-                                name="modal-objective"
-                                value={objective}
-                                checked={selectedObjective === objective}
-                                onChange={() => onSelect(objective)}
-                            />
-                            <span className="objective-number">{objective}</span>{' '}
-                            <span className="objective-label">puntos</span>
-                            <span className="objective-check" aria-hidden="true">
-                                {selectedObjective === objective ? '✓' : ''}
-                            </span>
-                        </label>
-                    ))}
-                </div>
+                <ObjectiveSelector
+                    selectedObjective={selectedObjective}
+                    onSelect={onSelect}
+                    name="modal-objective"
+                />
                 <div className="modal-actions">
                     <button type="button" className="primary-button" onClick={onConfirm}>
                         Comenzar partida

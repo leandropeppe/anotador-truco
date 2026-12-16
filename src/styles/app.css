@@ -389,7 +389,7 @@ h2 {
     font-size: 0.7rem;
     font-weight: 800;
 }
-.setup-card,
+.welcome-screen,
 .result-card,
 .previous-results {
     margin: 2rem auto;
@@ -398,26 +398,54 @@ h2 {
     border-radius: 1rem;
     background: rgba(14, 55, 41, 0.92);
 }
-.setup-card {
-    max-width: 30rem;
+.welcome-screen {
+    display: flex;
+    max-width: 34rem;
+    min-height: calc(100dvh - 3rem);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0;
+    margin-bottom: 0;
+    padding: clamp(1.25rem, 5vw, 2.5rem);
     text-align: center;
 }
-.setup-card p,
+.app-icon {
+    width: clamp(4.5rem, 22vw, 6.5rem);
+    height: auto;
+    margin-bottom: 0.8rem;
+    border-radius: 1.35rem;
+    box-shadow: 0 0.8rem 1.8rem rgba(0, 0, 0, 0.25);
+}
+.welcome-eyebrow {
+    margin: 0;
+    color: #f2c477;
+    font-size: 0.72rem;
+    font-weight: 850;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+.welcome-screen h1 {
+    font-size: clamp(2.1rem, 10vw, 3.3rem);
+}
+.welcome-tagline,
+.setup-prompt,
 .result-card p {
     color: #c8dfc7;
 }
-fieldset {
-    display: flex;
-    justify-content: center;
-    gap: 1rem;
-    border: 0;
-    padding: 0;
-    margin: 1.5rem 0;
+.welcome-tagline {
+    margin: 0.45rem 0 1.5rem;
+    font-size: 1rem;
 }
-.choice {
-    display: flex;
-    gap: 0.4rem;
-    align-items: center;
+.welcome-screen form {
+    width: 100%;
+}
+.setup-prompt {
+    margin: 0 0 0.75rem;
+    font-size: 0.85rem;
+}
+.welcome-screen .objective-options {
+    margin: 0 0 1.25rem;
 }
 .primary-button {
     background: #d99a47;
@@ -576,6 +604,11 @@ fieldset {
     min-height: 2.8rem;
 }
 .modal-actions .primary-button {
+    box-shadow: 0 5px 0 rgba(92, 54, 20, 0.28);
+}
+.welcome-screen form > .primary-button {
+    width: 100%;
+    min-height: 2.8rem;
     box-shadow: 0 5px 0 rgba(92, 54, 20, 0.28);
 }
 .modal-cancel {
