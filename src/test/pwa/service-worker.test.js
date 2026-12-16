@@ -15,6 +15,7 @@ describe('contrato del Service Worker', () => {
         expect(worker).toContain('key.startsWith(CACHE_PREFIX)')
         expect(worker).toContain('self.clients.claim()')
         expect(worker).not.toContain('localStorage')
+        expect(worker).not.toContain('static.cloudflareinsights.com')
     })
 
     it('resuelve navegación offline y conserva recursos de la versión activa', () => {
