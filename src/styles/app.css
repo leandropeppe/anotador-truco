@@ -36,6 +36,42 @@ input:focus-visible {
     outline: 3px solid #f8c76b;
     outline-offset: 2px;
 }
+.analytics-consent {
+    position: fixed;
+    z-index: 10;
+    right: max(0.75rem, env(safe-area-inset-right));
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+    width: min(calc(100% - 1.5rem), 28rem);
+    padding: 0.8rem;
+    border: 1px solid rgba(240, 205, 142, 0.55);
+    border-radius: 0.85rem;
+    background: #174a35;
+    box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.3);
+    color: #dce9d6;
+    font-size: 0.78rem;
+}
+.analytics-consent p {
+    margin: 0 0 0.65rem;
+}
+.analytics-consent div {
+    display: flex;
+    gap: 0.45rem;
+}
+.analytics-consent button {
+    min-height: 34px;
+    font-size: 0.75rem;
+}
+.analytics-preferences {
+    position: fixed;
+    z-index: 9;
+    right: max(0.65rem, env(safe-area-inset-right));
+    bottom: max(0.65rem, env(safe-area-inset-bottom));
+    min-height: 30px;
+    border: 1px solid rgba(240, 205, 142, 0.35);
+    background: rgba(14, 55, 41, 0.9);
+    color: #c9deca;
+    font-size: 0.68rem;
+}
 .app-shell {
     width: min(100%, 760px);
     min-height: 100dvh;

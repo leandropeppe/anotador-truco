@@ -16,6 +16,8 @@ describe('contrato del Service Worker', () => {
         expect(worker).toContain('self.clients.claim()')
         expect(worker).not.toContain('localStorage')
         expect(worker).not.toContain('static.cloudflareinsights.com')
+        expect(worker).not.toContain('googletagmanager.com')
+        expect(worker).not.toContain('G-NFPJH5M7CV')
     })
 
     it('resuelve navegación offline y conserva recursos de la versión activa', () => {
