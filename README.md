@@ -4,7 +4,7 @@ Anotador digital para partidas de truco argentino. Una alternativa sencilla, gra
 
 **[▶ Abrir Mato y Voy](https://leandrope.github.io/anotador-truco/)**
 
-**Versión:** [v1.0.4](https://github.com/leandropeppe/anotador-truco/tree/v1.0.4) · **Plataforma:** PWA (iOS, Android y web)
+**Versión:** [v1.0.5](https://github.com/leandropeppe/anotador-truco/tree/v1.0.5) · **Plataforma:** PWA (iOS, Android y web)
 
 ## Características
 
